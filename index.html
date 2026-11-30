@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PORTOFOLIO | Ardiansyah S.Pd</title>
   <meta name="description" content="Portofolio Ardiansyah S.Pd, Pengembangan Pendidikan Keagamaan dan Umum.">
-  <meta name="theme-color" content="#0a0a0a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e11d2a'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2319c4de'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' text-anchor='middle' fill='%23070707'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -36,34 +36,41 @@
 
   <main>
     <section class="hero" id="beranda">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow hero-anim" style="--d: 0.1s">Profil</p>
-          <h1 class="hero-anim" style="--d: 0.2s">Ardiansyah S.Pd</h1>
-          <p class="role hero-anim" style="--d: 0.3s">Pengembangan Pendidikan Keagamaan dan Umum</p>
-          <p class="lead hero-anim" style="--d: 0.4s">Saya menyusun pembelajaran yang terarah dan relevan untuk peserta didik, dari perencanaan sampai evaluasi.</p>
-          <div class="hero-cta hero-anim" style="--d: 0.5s">
-            <button class="btn" id="open-cv" type="button">Lihat CV</button>
-            <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-photo hero-anim" style="--d: 0.25s">
+            <div class="photo-float">
+              <img src="https://files.catbox.moe/z01h3w.png" alt="Ardiansyah S.Pd">
+            </div>
           </div>
-        </div>
-        <div class="hero-anim" style="--d: 0.3s">
-          <div class="photo-card" id="photo-card">
-            <img src="https://files.catbox.moe/z01h3w.png" alt="Ardiansyah S.Pd">
-            <div class="photo-caption">
-              <span class="cap-name">Ardiansyah S.Pd</span>
-              <span class="cap-role">Pengembangan Pendidikan Keagamaan dan Umum</span>
+          <div class="hero-block hero-anim" style="--d: 0.1s">
+            <span class="tag-blue">Profil</span>
+            <h1>Ardiansyah S.Pd</h1>
+            <p class="role">Pengembangan Pendidikan Keagamaan dan Umum</p>
+            <a class="link-pill" href="https://wa.me/6283178940557" target="_blank" rel="noopener">wa.me/6283178940557 ↗</a>
+            <div class="hero-cta">
+              <button class="btn btn-dark" id="open-cv" type="button">Lihat CV</button>
+              <a class="btn btn-outline" href="#kontak">Hubungi Saya</a>
             </div>
           </div>
         </div>
+        <nav class="anchor-pills hero-anim" style="--d: 0.4s">
+          <a class="pill-outline" href="#tentang">Tentang</a>
+          <a class="pill-outline" href="#keahlian">Keahlian</a>
+          <a class="pill-outline" href="#penghargaan">Penghargaan</a>
+        </nav>
       </div>
     </section>
 
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
     <section id="tentang" class="section">
       <div class="container">
-        <div class="sec-head reveal">
-          <p class="eyebrow">Tentang</p>
-          <h2>Sekilas tentang saya</h2>
+        <div class="title-row reveal">
+          <h2>Tentang</h2>
+          <span class="pill-solid">Saya</span>
         </div>
         <p class="about-text reveal">Saya fokus pada pengembangan pendidikan keagamaan dan umum. Pekerjaan saya meliputi penyusunan pembelajaran yang terarah dan relevan, sampai evaluasi hasil belajar.</p>
         <div class="info-grid" data-stagger>
@@ -85,45 +92,47 @@
 
     <section id="keahlian" class="section">
       <div class="container">
-        <div class="sec-head reveal">
-          <p class="eyebrow">Keahlian</p>
-          <h2>Kemampuan utama</h2>
+        <div class="title-row reveal">
+          <h2>Keahlian</h2>
+          <span class="pill-solid">Pengembangan</span>
         </div>
-        <ul class="skills" id="skill-list" data-stagger></ul>
+        <div class="cyan-block reveal">
+          <span class="pill-outline big">Pendidikan Keagamaan &amp; Umum</span>
+          <div class="focus-row" id="focus-row" data-stagger></div>
+          <div class="chip-row" id="skill-list" data-stagger></div>
+        </div>
       </div>
     </section>
 
     <section id="penghargaan" class="section">
       <div class="container">
-        <div class="sec-head reveal">
-          <p class="eyebrow">Penghargaan</p>
-          <h2>Dokumentasi penghargaan</h2>
-          <p class="lead">Dokumentasi akan ditambahkan menyusul.</p>
+        <div class="poster-panel reveal">
+          <div class="title-row">
+            <h2>Penghargaan</h2>
+            <span class="pill-outline">Dokumentasi</span>
+          </div>
+          <p class="poster-lead">Dokumentasi akan ditambahkan menyusul.</p>
+          <div class="poster-grid" id="award-grid" data-stagger></div>
         </div>
-        <div class="award-grid" id="award-grid" data-stagger></div>
       </div>
     </section>
 
     <section id="kontak" class="section">
       <div class="container">
-        <div class="contact-box reveal">
-          <div>
-            <p class="eyebrow">Kontak</p>
-            <h2>Mari terhubung</h2>
-            <p class="lead">Untuk respons lebih cepat, hubungi lewat WhatsApp. Untuk hal yang lebih detail, silakan kirim email.</p>
-          </div>
-          <div class="contact-list" data-stagger>
-            <a class="contact-row" href="https://wa.me/6283178940557" target="_blank" rel="noopener">
-              <span class="contact-name">WhatsApp</span>
-              <span class="contact-value">+62 831-7894-0557</span>
-              <span class="contact-arrow">↗</span>
-            </a>
-            <a class="contact-row" href="mailto:ardiansyah65923@gmail.com">
-              <span class="contact-name">Email</span>
-              <span class="contact-value">ardiansyah65923@gmail.com</span>
-              <span class="contact-arrow">↗</span>
-            </a>
-          </div>
+        <div class="title-row reveal">
+          <h2>Kontak</h2>
+          <span class="pill-outline">Hubungi Saya</span>
+        </div>
+        <p class="about-text reveal">Untuk respons lebih cepat, hubungi lewat WhatsApp. Untuk hal yang lebih detail, silakan kirim email.</p>
+        <div class="contact-grid" data-stagger>
+          <a class="contact-pill solid" href="https://wa.me/6283178940557" target="_blank" rel="noopener">
+            <span class="cp-label">WhatsApp</span>
+            <span class="cp-value">+62 831-7894-0557</span>
+          </a>
+          <a class="contact-pill" href="mailto:ardiansyah65923@gmail.com">
+            <span class="cp-label">Email</span>
+            <span class="cp-value">ardiansyah65923@gmail.com</span>
+          </a>
         </div>
       </div>
     </section>
@@ -139,7 +148,7 @@
   <dialog id="cv-modal" class="modal">
     <div class="modal-inner">
       <button class="modal-close" id="cv-close" aria-label="Tutup">&times;</button>
-      <p class="eyebrow">Curriculum Vitae</p>
+      <span class="pill-solid">Curriculum Vitae</span>
       <img class="cv-img" src="https://files.catbox.moe/qt8saa.png" alt="Curriculum Vitae Ardiansyah S.Pd">
       <a class="btn btn-outline" href="https://files.catbox.moe/qt8saa.png" target="_blank" rel="noopener">Buka di tab baru</a>
     </div>
