@@ -37,7 +37,7 @@ Download atau clone repo ini, lalu buka `index.html` di browser. Tidak perlu ins
 
 1. Buka **Settings → Pages**.
 2. Pada Source, pilih *Deploy from a branch*. Lalu pilih Branch `main` dengan folder `/ (root)`.
-3. Klik **Save**. Website akan tayang di `https://USERNAME.github.io/app-portfolio/`.
+3. Klik **Save**. Website akan tayang di `primedexs.github.io/App-portofolio/`.
 
 ## Kontak
 
