@@ -133,7 +133,7 @@ document.querySelectorAll("[data-stagger]").forEach((group) => {
   });
 });
 
-/* ===== ANIMASI PEMBUKA: huruf naik + hitungan 0-100% + tirai ===== */
+/* ===== ANIMASI PEMBUKA: huruf naik, hitungan 0-100%, lalu tirai naik ===== */
 const loader = document.getElementById("loader");
 const loaderTitle = document.getElementById("loader-title");
 const countEl = document.getElementById("loader-count");
@@ -144,27 +144,31 @@ loaderTitle.innerHTML = "PORTOFOLIO"
   .map((ch, i) => `<span class="ch"><span style="--i: ${i}">${ch}</span></span>`)
   .join("");
 
-const LOAD_MS = 2000;
-const loadStart = performance.now();
-
+let loaderDone = false;
 function finishLoader() {
+  if (loaderDone) return;
+  loaderDone = true;
   loader.classList.add("exit");
   document.body.classList.add("ready");
   setTimeout(() => { loader.hidden = true; }, 1100);
 }
 
-function tick(now) {
-  const t = Math.min((now - loadStart) / LOAD_MS, 1);
+/* Hitungan memakai timer biasa, jadi tidak bergantung pada animasi browser */
+const LOAD_MS = 2000;
+const loadStart = Date.now();
+const counter = setInterval(() => {
+  const t = Math.min((Date.now() - loadStart) / LOAD_MS, 1);
   const eased = 1 - Math.pow(1 - t, 3);
   countEl.textContent = `${Math.round(eased * 100)}%`;
   barEl.style.transform = `scaleX(${eased})`;
-  if (t < 1) {
-    requestAnimationFrame(tick);
-  } else {
+  if (t >= 1) {
+    clearInterval(counter);
     setTimeout(finishLoader, 300);
   }
-}
-requestAnimationFrame(tick);
+}, 30);
+
+/* Pengaman: loader pasti selesai paling lambat 3 detik */
+setTimeout(finishLoader, 3000);
 
 /* ===== MODAL LIHAT GAMBAR (CV & dokumentasi) ===== */
 const viewModal = document.getElementById("view-modal");
