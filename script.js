@@ -1,60 +1,60 @@
 /* ===== DATA: ganti dengan aplikasi kamu ===== */
 const apps = [
   {
-    name: "Catatan Kas",
-    category: "Keuangan",
+    name: "Kalkulator Beton",
+    category: "Konstruksi",
     platform: ["Android"],
-    summary: "Catat pemasukan dan pengeluaran harian, lengkap dengan ringkasan bulanan.",
+    summary: "Hitung kebutuhan semen, pasir, dan kerikil untuk pengecoran dalam hitungan detik.",
     features: [
-      "Pencatatan transaksi dengan kategori",
-      "Ringkasan saldo harian dan bulanan",
-      "Grafik pengeluaran per kategori"
+      "Hitung volume dari dimensi pengecoran",
+      "Estimasi kebutuhan material otomatis",
+      "Simpan dan bagikan hasil hitungan"
     ],
-    tech: ["Kotlin", "Jetpack Compose", "Room"],
-    link: "#"
+    tech: ["Kotlin", "Jetpack Compose"],
+    link: ""
   },
   {
-    name: "Jadwal Kuliah",
-    category: "Produktivitas",
+    name: "Konversi Satuan",
+    category: "Utilitas",
     platform: ["Android", "iOS"],
-    summary: "Atur jadwal kuliah dan tugas dalam satu tampilan, dengan pengingat otomatis.",
+    summary: "Konversi satuan panjang, berat, tekanan, dan debit dalam satu layar.",
     features: [
-      "Jadwal mingguan yang mudah dibaca",
-      "Pengingat sebelum kelas dan tenggat tugas",
-      "Daftar tugas lengkap dengan status"
+      "Banyak kategori satuan teknik",
+      "Riwayat konversi terakhir",
+      "Cepat dipakai di lapangan"
+    ],
+    tech: ["Flutter"],
+    link: ""
+  },
+  {
+    name: "Checklist Inspeksi",
+    category: "Lapangan",
+    platform: ["Android", "iOS"],
+    summary: "Checklist inspeksi lapangan yang bisa diisi lalu dikirim sebagai laporan.",
+    features: [
+      "Template checklist yang bisa diubah",
+      "Lampirkan foto sebagai bukti",
+      "Ekspor laporan ke PDF"
     ],
     tech: ["Flutter", "Firebase"],
-    link: "#"
+    link: ""
   },
   {
-    name: "Stok Toko",
-    category: "Bisnis",
+    name: "Log Harian Proyek",
+    category: "Proyek",
     platform: ["Web"],
-    summary: "Dashboard stok untuk toko kecil, dengan notifikasi saat stok mulai menipis.",
+    summary: "Catatan progres harian proyek, lengkap dengan tenaga kerja dan material.",
     features: [
-      "Kelola barang masuk dan keluar",
-      "Notifikasi saat stok menipis",
-      "Ekspor laporan ke Excel"
+      "Catatan progres per hari",
+      "Daftar tenaga kerja dan material",
+      "Rekap mingguan otomatis"
     ],
     tech: ["React", "Node.js", "PostgreSQL"],
-    link: "#"
-  },
-  {
-    name: "Resep Harian",
-    category: "Gaya Hidup",
-    platform: ["Android", "iOS"],
-    summary: "Kumpulan resep rumahan dengan daftar belanja otomatis dan timer memasak.",
-    features: [
-      "Cari resep berdasarkan bahan",
-      "Daftar belanja otomatis",
-      "Timer memasak bawaan"
-    ],
-    tech: ["Flutter", "SQLite"],
-    link: "#"
+    link: ""
   }
 ];
 
-/* ===== RENDER DAFTAR APLIKASI ===== */
+/* ===== RENDER KATALOG ===== */
 const grid = document.getElementById("app-grid");
 const filterBtns = document.querySelectorAll(".filter");
 const modal = document.getElementById("app-modal");
@@ -73,7 +73,7 @@ function renderApps(filter = "Semua") {
         <p>${app.summary}</p>
         <div class="app-actions">
           <button class="detail-btn" data-id="${apps.indexOf(app)}">Lihat detail</button>
-          <a href="${app.link}" target="_blank" rel="noopener">Buka ↗</a>
+          ${app.link ? `<a href="${app.link}" target="_blank" rel="noopener">Buka ↗</a>` : ""}
         </div>
       </article>
     </div>
@@ -95,7 +95,7 @@ grid.addEventListener("click", (e) => {
   if (btn) openModal(apps[btn.dataset.id]);
 });
 
-/* ===== MODAL DETAIL ===== */
+/* ===== MODAL ===== */
 function openModal(app) {
   document.getElementById("m-cat").textContent = app.category;
   document.getElementById("m-name").textContent = app.name;
@@ -103,7 +103,10 @@ function openModal(app) {
   document.getElementById("m-desc").textContent = app.summary;
   document.getElementById("m-features").innerHTML = app.features.map((f) => `<li>${f}</li>`).join("");
   document.getElementById("m-tech").innerHTML = app.tech.map((t) => `<span>${t}</span>`).join("");
-  document.getElementById("m-link").href = app.link;
+
+  const link = document.getElementById("m-link");
+  link.hidden = !app.link;
+  link.href = app.link || "#";
   modal.showModal();
 }
 
@@ -112,11 +115,10 @@ modal.addEventListener("click", (e) => {
   if (e.target === modal) modal.close();
 });
 
-/* ===== KEAHLIAN (otomatis dari data aplikasi) ===== */
+/* ===== KEAHLIAN & STATISTIK (otomatis dari data) ===== */
 const skills = [...new Set(apps.flatMap((app) => app.tech))];
 document.getElementById("skill-list").innerHTML = skills.map((s) => `<span>${s}</span>`).join("");
 
-/* ===== STATISTIK (otomatis dari data aplikasi) ===== */
 document.querySelector('[data-stat="apps"]').dataset.target = apps.length;
 document.querySelector('[data-stat="platform"]').dataset.target = new Set(apps.flatMap((app) => app.platform)).size;
 document.querySelector('[data-stat="kategori"]').dataset.target = new Set(apps.map((app) => app.category)).size;
