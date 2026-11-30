@@ -9,8 +9,8 @@ const principles = [
 
 const timeline = [
   { tag: "Pendidikan", title: "Sarjana Pendidikan (S.Pd)", desc: "Fokus di pengembangan pendidikan keagamaan dan umum." },
-  { tag: "Pengalaman", title: "Nama institusi", desc: "Peran dan kegiatan utama selama bertugas." },
-  { tag: "Pelatihan", title: "Nama pelatihan", desc: "Penyelenggara dan hal seru yang didapat dari kegiatan ini." }
+  { tag: "Pengalaman", title: "Institut Agama Islam Dar Aswaja", desc: "Peran dan kegiatan utama selama bertugas." },
+  { tag: "Organisasi", title: "PMII", desc: "Berperan Aktif dalam kegiatan organisasi, baik di tingkat kampus maupun masyarakat, serta mengembangkan pemahaman keislaman dan wawasan kebangsaan." }
 ];
 
 const focus = [
@@ -32,7 +32,7 @@ const skills = [
 ];
 
 const awards = [
-  { title: "Dokumentasi", info: "Nama kegiatan · Tahun", image: "https://files.catbox.moe/4k7dfg.png" },
+  { title: "Dokumentasi", info: "Sertifikat Perizinan Usaha· 2022", image: "https://files.catbox.moe/4k7dfg.png" },
   { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" },
   { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" },
   { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" }
