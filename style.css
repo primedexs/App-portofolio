@@ -32,7 +32,7 @@ body {
 
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; line-height: 1.05; }
-h1 { margin-bottom: 14px; font-size: clamp(2.8rem, 5.2vw, 3.4rem); letter-spacing: -0.01em; }
+h1 { margin-bottom: 14px; font-size: clamp(2.2rem, 5vw, 3.3rem); letter-spacing: -0.01em; }
 h2 { font-size: clamp(2rem, 6vw, 3.4rem); text-transform: uppercase; letter-spacing: -0.01em; }
 h3 { font-size: 1.3rem; font-weight: 700; }
 
@@ -163,7 +163,7 @@ h3 { font-size: 1.3rem; font-weight: 700; }
 .btn-outline { background: transparent; color: var(--white); }
 .btn-outline:hover { background: var(--white); color: var(--black); }
 
-/* Animasi pembuka */
+/* Animasi pembuka: berjalan lewat CSS, jadi tetap aman walau JavaScript bermasalah */
 .loader {
   position: fixed;
   inset: 0;
@@ -172,14 +172,19 @@ h3 { font-size: 1.3rem; font-weight: 700; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 20px;
   padding: 24px;
   overflow: hidden;
   background: var(--black);
   clip-path: inset(0 0 0 0);
   transition: clip-path 1s cubic-bezier(0.77, 0, 0.18, 1);
+  animation: loaderHide 0.9s cubic-bezier(0.77, 0, 0.18, 1) 3.4s forwards;
 }
-.loader.exit { clip-path: inset(0 0 100% 0); }
+.loader.exit,
+.loader.hide { clip-path: inset(0 0 100% 0); }
+@keyframes loaderHide {
+  to { clip-path: inset(0 0 100% 0); }
+}
 .loader-glow {
   position: absolute;
   width: min(80vmin, 640px);
@@ -209,30 +214,34 @@ h3 { font-size: 1.3rem; font-weight: 700; }
   animation: chIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   animation-delay: calc(var(--i) * 0.07s + 0.2s);
 }
-@keyframes chIn { to { transform: none; } }
+@keyframes chIn {
+  to { transform: none; }
+}
 .loader-sub {
   position: relative;
   color: var(--muted);
-  font-size: 1.05rem;
-  font-weight: 500;
+  font-size: 1.15rem;
+  font-weight: 600;
   opacity: 0;
   animation: fadeIn 0.8s ease 1s forwards;
 }
-@keyframes fadeIn { to { opacity: 1; } }
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
 .loader-foot {
   position: absolute;
-  bottom: 40px;
+  bottom: 44px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  width: min(260px, 70vw);
+  width: min(280px, 70vw);
 }
 .loader-count {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -373,6 +382,11 @@ h3 { font-size: 1.3rem; font-weight: 700; }
   border-radius: 30px;
   background: linear-gradient(135deg, rgba(15, 168, 194, 0.22), rgba(15, 168, 194, 0.03));
   transform: translate(16px, 16px);
+  animation: frameIn 1s ease 2.4s both;
+}
+@keyframes frameIn {
+  from { opacity: 0; transform: translate(0, 0); }
+  to { opacity: 1; transform: translate(16px, 16px); }
 }
 .frame-img {
   position: relative;
@@ -396,7 +410,7 @@ h3 { font-size: 1.3rem; font-weight: 700; }
   inset: 0;
   background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
   transform: translateX(-120%);
-  animation: sheen 1.8s ease 1.2s both;
+  animation: sheen 1.8s ease 3.4s both;
   pointer-events: none;
 }
 @keyframes sheen {
@@ -408,6 +422,11 @@ h3 { font-size: 1.3rem; font-weight: 700; }
   height: 34px;
   border: 0 solid var(--cyan-light);
   opacity: 0;
+  animation: cornerIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 2.8s both;
+}
+@keyframes cornerIn {
+  from { opacity: 0; transform: scale(1.8); }
+  to { opacity: 1; transform: none; }
 }
 .c-tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
 .c-tr { top: 10px; right: 10px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 8px; }
@@ -475,16 +494,18 @@ h3 { font-size: 1.3rem; font-weight: 700; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
 .anchor-pills { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 56px; }
 
-/* Animasi hero dan teks per kata */
-.hero-anim { opacity: 0; }
-.ready .hero-anim {
+/* Animasi hero: muncul sendiri setelah loader, tanpa bergantung JavaScript */
+.hero-anim {
+  opacity: 0;
   animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--d, 0s);
+  animation-delay: calc(var(--d, 0s) + 2.2s);
 }
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Teks dipecah per kata */
 .w {
   display: inline-block;
   overflow: hidden;
@@ -498,8 +519,16 @@ h3 { font-size: 1.3rem; font-weight: 700; }
   transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: calc(var(--i) * 0.12s + 0.25s);
 }
-.ready .w > span { transform: none; }
 .reveal.show .w > span { transform: none; }
+.hero .w > span {
+  transition: none;
+  animation: wordUp 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 0.12s + 2.3s);
+}
+@keyframes wordUp {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
 
 /* Marquee */
 .marquee {
@@ -797,7 +826,6 @@ h3 { font-size: 1.3rem; font-weight: 700; }
   align-items: center;
   gap: 14px;
 }
-.footer-links { display: flex; gap: 24px; }
 .footer a { transition: color 0.2s; }
 .footer a:hover { color: var(--cyan-light); }
 
@@ -842,7 +870,6 @@ h3 { font-size: 1.3rem; font-weight: 700; }
   animation: riseIn 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 0.09s);
 }
-.reveal.show .w > span { transform: none; }
 @keyframes riseIn {
   from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: none; }
@@ -896,7 +923,7 @@ h3 { font-size: 1.3rem; font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal, .hero-anim, .corner { opacity: 1; transform: none; }
+  .reveal, .hero-anim, .corner, .loader-sub { opacity: 1; transform: none; }
   .w > span, .ch > span { transform: none; }
   .loader { display: none; }
 }
