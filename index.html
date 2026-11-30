@@ -11,6 +11,12 @@
 </head>
 <body>
 
+  <div class="bg-fx" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
   <div class="loader" id="loader">
     <div class="loader-title" id="loader-title"></div>
     <span class="loader-line"></span>
@@ -25,6 +31,7 @@
         <a href="#beranda">Beranda</a>
         <a href="#tentang">Tentang</a>
         <a href="#keahlian">Keahlian</a>
+        <a href="#riwayat">Riwayat</a>
         <a href="#penghargaan">Penghargaan</a>
         <a href="#kontak">Kontak</a>
       </nav>
@@ -40,13 +47,19 @@
         <div class="hero-grid">
           <div class="hero-photo hero-anim" style="--d: 0.25s">
             <div class="photo-float">
-              <img src="https://files.catbox.moe/z01h3w.png" alt="Ardiansyah S.Pd">
+              <div class="arch">
+                <div class="arch-inner">
+                  <img src="https://files.catbox.moe/z01h3w.png" alt="Ardiansyah S.Pd">
+                </div>
+              </div>
+              <span class="arch-badge">Sarjana Pendidikan</span>
             </div>
           </div>
           <div class="hero-block hero-anim" style="--d: 0.1s">
             <span class="tag-blue">Profil</span>
             <h1>Ardiansyah S.Pd</h1>
             <p class="role">Pengembangan Pendidikan Keagamaan dan Umum</p>
+            <p class="hero-intro">Halo! Aku suka menyusun pembelajaran yang hidup, gampang dipahami, dan tetap berakar pada nilai-nilai keagamaan. Yuk, lihat lebih banyak di bawah.</p>
             <a class="link-pill" href="https://wa.me/6283178940557" target="_blank" rel="noopener">wa.me/6283178940557 ↗</a>
             <div class="hero-cta">
               <button class="btn btn-dark" id="open-cv" type="button">Lihat CV</button>
@@ -57,6 +70,7 @@
         <nav class="anchor-pills hero-anim" style="--d: 0.4s">
           <a class="pill-outline" href="#tentang">Tentang</a>
           <a class="pill-outline" href="#keahlian">Keahlian</a>
+          <a class="pill-outline" href="#riwayat">Riwayat</a>
           <a class="pill-outline" href="#penghargaan">Penghargaan</a>
         </nav>
       </div>
@@ -70,23 +84,31 @@
       <div class="container">
         <div class="title-row reveal">
           <h2>Tentang</h2>
-          <span class="pill-solid">Saya</span>
+          <span class="pill-solid">Kenalan</span>
         </div>
-        <p class="about-text reveal">Saya fokus pada pengembangan pendidikan keagamaan dan umum. Pekerjaan saya meliputi penyusunan pembelajaran yang terarah dan relevan, sampai evaluasi hasil belajar.</p>
+        <p class="about-lead reveal">Aku fokus mengembangkan pendidikan keagamaan dan umum, mulai dari menyusun pembelajaran sampai mengecek hasilnya bareng peserta didik.</p>
+        <p class="about-text reveal">Buat aku, belajar yang baik itu bikin orang makin paham, makin peduli, dan makin berani mencoba hal baru. Prinsip itu yang selalu aku bawa ke setiap kelas dan kegiatan.</p>
         <div class="info-grid" data-stagger>
-          <div class="info-card">
-            <span>Nama</span>
-            <strong>Ardiansyah S.Pd</strong>
-          </div>
-          <div class="info-card">
-            <span>Gelar</span>
-            <strong>Sarjana Pendidikan</strong>
-          </div>
-          <div class="info-card">
-            <span>Bidang</span>
-            <strong>Pengembangan Pendidikan Keagamaan dan Umum</strong>
-          </div>
+          <div class="info-card"><span>Nama</span><strong>Ardiansyah S.Pd</strong></div>
+          <div class="info-card"><span>Gelar</span><strong>Sarjana Pendidikan</strong></div>
+          <div class="info-card"><span>Bidang</span><strong>Pengembangan Pendidikan Keagamaan dan Umum</strong></div>
         </div>
+      </div>
+    </section>
+
+    <section class="statement">
+      <div class="container">
+        <p class="statement-text reveal">Pendidikan yang baik membentuk <span class="hl">ilmu</span> sekaligus <span class="hl">akhlak</span>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="title-row reveal">
+          <h2>Prinsip</h2>
+          <span class="pill-outline">Yang aku pegang</span>
+        </div>
+        <div class="principle-grid" id="principle-grid" data-stagger></div>
       </div>
     </section>
 
@@ -96,11 +118,22 @@
           <h2>Keahlian</h2>
           <span class="pill-solid">Pengembangan</span>
         </div>
+        <p class="sec-lead reveal">Beberapa hal yang sering aku kerjakan dan terus aku asah.</p>
         <div class="cyan-block reveal">
           <span class="pill-outline big">Pendidikan Keagamaan &amp; Umum</span>
           <div class="focus-row" id="focus-row" data-stagger></div>
           <div class="chip-row" id="skill-list" data-stagger></div>
         </div>
+      </div>
+    </section>
+
+    <section id="riwayat" class="section">
+      <div class="container">
+        <div class="title-row reveal">
+          <h2>Riwayat</h2>
+          <span class="pill-solid">Perjalanan</span>
+        </div>
+        <div class="timeline" id="timeline" data-stagger></div>
       </div>
     </section>
 
@@ -111,7 +144,7 @@
             <h2>Penghargaan</h2>
             <span class="pill-outline">Dokumentasi</span>
           </div>
-          <p class="poster-lead">Dokumentasi akan ditambahkan menyusul.</p>
+          <p class="sec-lead">Dokumentasi penghargaan akan aku tambahkan satu per satu di sini.</p>
           <div class="poster-grid" id="award-grid" data-stagger></div>
         </div>
       </div>
@@ -123,7 +156,7 @@
           <h2>Kontak</h2>
           <span class="pill-outline">Hubungi Saya</span>
         </div>
-        <p class="about-text reveal">Untuk respons lebih cepat, hubungi lewat WhatsApp. Untuk hal yang lebih detail, silakan kirim email.</p>
+        <p class="about-text reveal">Mau diskusi soal pembelajaran, kerja sama, atau sekadar ngobrol? Chat aja, aku usahakan balas secepatnya.</p>
         <div class="contact-grid" data-stagger>
           <a class="contact-pill solid" href="https://wa.me/6283178940557" target="_blank" rel="noopener">
             <span class="cp-label">WhatsApp</span>
@@ -140,17 +173,17 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© <span id="year"></span> Ardiansyah S.Pd</span>
+      <span>© <span id="year"></span> Ardiansyah S.Pd. Terus belajar, terus berbagi.</span>
       <a href="#beranda">Kembali ke atas ↑</a>
     </div>
   </footer>
 
-  <dialog id="cv-modal" class="modal">
+  <dialog id="view-modal" class="modal">
     <div class="modal-inner">
-      <button class="modal-close" id="cv-close" aria-label="Tutup">&times;</button>
-      <span class="pill-solid">Curriculum Vitae</span>
-      <img class="cv-img" src="https://files.catbox.moe/qt8saa.png" alt="Curriculum Vitae Ardiansyah S.Pd">
-      <a class="btn btn-outline" href="https://files.catbox.moe/qt8saa.png" target="_blank" rel="noopener">Buka di tab baru</a>
+      <button class="modal-close" id="view-close" aria-label="Tutup">&times;</button>
+      <span class="pill-solid" id="view-label"></span>
+      <img class="cv-img" id="view-img" alt="">
+      <a class="btn btn-outline" id="view-link" href="#" target="_blank" rel="noopener">Buka di tab baru</a>
     </div>
   </dialog>
 
