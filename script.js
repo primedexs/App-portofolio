@@ -35,6 +35,14 @@ document.getElementById("award-grid").innerHTML = awards
   `)
   .join("");
 
+/* Kemunculan bertahap untuk setiap item dalam daftar */
+document.querySelectorAll("[data-stagger]").forEach((group) => {
+  [...group.children].forEach((child, i) => {
+    child.classList.add("reveal");
+    child.style.setProperty("--i", i);
+  });
+});
+
 /* ===== ANIMASI PEMBUKA ===== */
 const loader = document.getElementById("loader");
 document.getElementById("loader-title").innerHTML = "PORTOFOLIO"
@@ -55,6 +63,20 @@ cvModal.addEventListener("click", (e) => {
   if (e.target === cvModal) cvModal.close();
 });
 
+/* ===== KARTU FOTO IKUT KURSOR (khusus layar dengan mouse) ===== */
+const photoCard = document.getElementById("photo-card");
+if (window.matchMedia("(hover: hover)").matches) {
+  photoCard.addEventListener("mousemove", (e) => {
+    const r = photoCard.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    photoCard.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+  });
+  photoCard.addEventListener("mouseleave", () => {
+    photoCard.style.transform = "";
+  });
+}
+
 /* ===== ANIMASI SAAT SCROLL ===== */
 const revealIO = new IntersectionObserver((entries, io) => {
   entries.forEach((entry) => {
@@ -66,14 +88,17 @@ const revealIO = new IntersectionObserver((entries, io) => {
 
 document.querySelectorAll(".reveal").forEach((el) => revealIO.observe(el));
 
-/* ===== NAVBAR ===== */
+/* ===== NAVBAR, GARIS PROGRES, MENU ===== */
 const header = document.querySelector(".navbar");
+const progress = document.getElementById("progress");
 const menuBtn = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
 window.addEventListener("scroll", () => {
   header.classList.toggle("scrolled", window.scrollY > 40);
-});
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
+}, { passive: true });
 
 menuBtn.addEventListener("click", () => {
   const open = navLinks.classList.toggle("open");
@@ -87,4 +112,16 @@ navLinks.querySelectorAll("a").forEach((link) => {
   });
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();1
+/* ===== MENU MENYOROT BAGIAN YANG SEDANG DIBUKA ===== */
+const sectionIO = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+    });
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+
+document.querySelectorAll("main section[id]").forEach((section) => sectionIO.observe(section));
+
+document.getElementById("year").textContent = new Date().getFullYear();
