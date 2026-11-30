@@ -2,27 +2,15 @@
 const CV_URL = "https://files.catbox.moe/qt8saa.png";
 
 const principles = [
-  {
-    icon: "users",
-    title: "Belajar bareng",
-    desc: "Suasana kelas dibuat terbuka, supaya setiap peserta didik berani bertanya dan menyampaikan pendapat."
-  },
-  {
-    icon: "star",
-    title: "Karakter di setiap pelajaran",
-    desc: "Nilai akhlak dan kepedulian diselipkan dalam materi, bukan dipisah jadi pelajaran sendiri."
-  },
-  {
-    icon: "compass",
-    title: "Arah yang jelas",
-    desc: "Setiap pembelajaran punya tujuan yang terukur, supaya hasilnya bisa dilihat dan terus diperbaiki."
-  }
+  { icon: "users", title: "Belajar bareng", desc: "Kelas dibuat nyaman, biar semua orang berani nanya dan ngomong." },
+  { icon: "star", title: "Karakter di setiap pelajaran", desc: "Nilai akhlak dan kepedulian diselipin di tiap materi, nggak dipisah jadi pelajaran sendiri." },
+  { icon: "compass", title: "Arah yang jelas", desc: "Tiap pembelajaran punya tujuan yang jelas, biar hasilnya bisa dilihat dan terus diperbaiki." }
 ];
 
 const timeline = [
-  { tag: "Pendidikan", title: "Sarjana Pendidikan (S.Pd)", desc: "Fokus pada pengembangan pendidikan keagamaan dan umum." },
+  { tag: "Pendidikan", title: "Sarjana Pendidikan (S.Pd)", desc: "Fokus di pengembangan pendidikan keagamaan dan umum." },
   { tag: "Pengalaman", title: "Nama institusi", desc: "Peran dan kegiatan utama selama bertugas." },
-  { tag: "Pelatihan", title: "Nama pelatihan atau sertifikasi", desc: "Penyelenggara dan hal yang didapat dari kegiatan ini." }
+  { tag: "Pelatihan", title: "Nama pelatihan", desc: "Penyelenggara dan hal seru yang didapat dari kegiatan ini." }
 ];
 
 const focus = [
@@ -70,6 +58,16 @@ const ICONS = {
 };
 
 const svgIcon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
+/* ===== FUNGSI BANTU: pecah judul per kata untuk animasi ===== */
+function splitWords(el) {
+  const text = el.textContent.trim();
+  el.setAttribute("aria-label", text);
+  el.innerHTML = text
+    .split(/\s+/)
+    .map((word, i) => `<span class="w" aria-hidden="true"><span style="--i: ${i}">${word}</span></span>`)
+    .join(" ");
+}
 
 /* ===== RENDER ===== */
 document.getElementById("marquee-track").innerHTML = [...marqueeWords, ...marqueeWords]
@@ -123,6 +121,10 @@ document.getElementById("award-grid").innerHTML = awards
   `)
   .join("");
 
+/* Judul hero dan judul bagian dipecah per kata */
+splitWords(document.querySelector(".hero h1"));
+document.querySelectorAll(".title-row h2").forEach((h2) => splitWords(h2));
+
 /* Kemunculan bertahap untuk setiap item dalam daftar */
 document.querySelectorAll("[data-stagger]").forEach((group) => {
   [...group.children].forEach((child, i) => {
@@ -131,17 +133,38 @@ document.querySelectorAll("[data-stagger]").forEach((group) => {
   });
 });
 
-/* ===== ANIMASI PEMBUKA ===== */
+/* ===== ANIMASI PEMBUKA: huruf naik + hitungan 0-100% + tirai ===== */
 const loader = document.getElementById("loader");
-document.getElementById("loader-title").innerHTML = "PORTOFOLIO"
+const loaderTitle = document.getElementById("loader-title");
+const countEl = document.getElementById("loader-count");
+const barEl = document.getElementById("loader-bar");
+
+loaderTitle.innerHTML = "PORTOFOLIO"
   .split("")
-  .map((ch, i) => `<span style="animation-delay: ${(i * 0.06).toFixed(2)}s">${ch}</span>`)
+  .map((ch, i) => `<span class="ch"><span style="--i: ${i}">${ch}</span></span>`)
   .join("");
 
-setTimeout(() => {
-  loader.classList.add("hide");
+const LOAD_MS = 2000;
+const loadStart = performance.now();
+
+function finishLoader() {
+  loader.classList.add("exit");
   document.body.classList.add("ready");
-}, 2000);
+  setTimeout(() => { loader.hidden = true; }, 1100);
+}
+
+function tick(now) {
+  const t = Math.min((now - loadStart) / LOAD_MS, 1);
+  const eased = 1 - Math.pow(1 - t, 3);
+  countEl.textContent = `${Math.round(eased * 100)}%`;
+  barEl.style.transform = `scaleX(${eased})`;
+  if (t < 1) {
+    requestAnimationFrame(tick);
+  } else {
+    setTimeout(finishLoader, 300);
+  }
+}
+requestAnimationFrame(tick);
 
 /* ===== MODAL LIHAT GAMBAR (CV & dokumentasi) ===== */
 const viewModal = document.getElementById("view-modal");
@@ -165,6 +188,15 @@ document.getElementById("view-close").addEventListener("click", () => viewModal.
 viewModal.addEventListener("click", (e) => {
   if (e.target === viewModal) viewModal.close();
 });
+
+/* ===== SOROTAN KURSOR (khusus layar dengan mouse) ===== */
+const spot = document.getElementById("spot");
+if (window.matchMedia("(hover: hover)").matches) {
+  window.addEventListener("pointermove", (e) => {
+    spot.style.left = `${e.clientX}px`;
+    spot.style.top = `${e.clientY}px`;
+  }, { passive: true });
+}
 
 /* ===== ANIMASI SAAT SCROLL ===== */
 const revealIO = new IntersectionObserver((entries, io) => {
