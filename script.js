@@ -144,6 +144,19 @@ loaderTitle.innerHTML = "PORTOFOLIO"
   .map((ch, i) => `<span class="ch"><span style="--i: ${i}">${ch}</span></span>`)
   .join("");
 
+/* Ukuran judul loading menyesuaikan lebar layar, jadi tidak keluar layar.
+   Angka 0.84 bisa diubah: makin kecil, makin kecil tulisannya. */
+function fitTitle() {
+  loaderTitle.style.fontSize = "100px";
+  const textWidth = loaderTitle.getBoundingClientRect().width;
+  if (!textWidth) return;
+  const target = document.documentElement.clientWidth * 0.84;
+  loaderTitle.style.fontSize = `${Math.min((target / textWidth) * 100, 130)}px`;
+}
+fitTitle();
+window.addEventListener("resize", fitTitle);
+if (document.fonts) document.fonts.ready.then(fitTitle);
+
 let loaderDone = false;
 function finishLoader() {
   if (loaderDone) return;
