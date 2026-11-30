@@ -2,15 +2,15 @@
 const CV_URL = "https://files.catbox.moe/qt8saa.png";
 
 const principles = [
-  { icon: "users", title: "Belajar bareng", desc: "Kelas dibuat nyaman, biar semua orang berani nanya dan ngomong." },
-  { icon: "star", title: "Karakter di setiap pelajaran", desc: "Nilai akhlak dan kepedulian diselipin di tiap materi, nggak dipisah jadi pelajaran sendiri." },
-  { icon: "compass", title: "Arah yang jelas", desc: "Tiap pembelajaran punya tujuan yang jelas, biar hasilnya bisa dilihat dan terus diperbaiki." }
+  { icon: "users", title: "Belajar bareng", desc: "Kita akan mendapatkan hal baru dengan belajar bareng-bareng" },
+  { icon: "star", title: "Karakter", desc: "Nilai akhlak dan kepedulian diselipin di tiap materi, nggak dipisah jadi pelajaran sendiri." },
+  { icon: "compass", title: "Arah", desc: "Tiap pembelajaran punya tujuan yang jelas, biar hasilnya bisa dilihat dan terus diperbaiki." }
 ];
 
 const timeline = [
-  { tag: "Pendidikan", title: "Sarjana Pendidikan (S.Pd)", desc: "Fokus di pengembangan pendidikan keagamaan dan umum." },
-  { tag: "Pengalaman", title: "Institut Agama Islam Dar Aswaja", desc: "Peran dan kegiatan utama selama bertugas." },
-  { tag: "Organisasi", title: "PMII", desc: "Berperan Aktif dalam kegiatan organisasi, baik di tingkat kampus maupun masyarakat, serta mengembangkan pemahaman keislaman dan wawasan kebangsaan." }
+  { tag: "Pendidikan", title: "Sarjana Pendidikan (S.Pd)", desc: "Program pengembangan pendidikan keagamaan dan umum." },
+  { tag: "Jejak pendidikan", title: "Institut Agama Islam Dar Aswaja", desc: "Saya Menyelesaikan nya dalam waktu 4 tahun, Tahun 2021-2025." },
+  { tag: "Organisasi", title: "PMII (Pergerakan Mahasiswa Islam Indonesia)", desc: "Berperan Aktif dalam kegiatan organisasi, baik di tingkat kampus maupun masyarakat, serta mengembangkan pemahaman keislaman dan wawasan kebangsaan." }
 ];
 
 const focus = [
@@ -32,7 +32,7 @@ const skills = [
 ];
 
 const awards = [
-  { title: "Dokumentasi", info: "Sertifikat Perizinan Usaha· 2022", image: "https://files.catbox.moe/4k7dfg.png" },
+  { title: "Sertifikat", info: "Sertifikat Perizinan · 2023", image: "https://files.catbox.moe/4k7dfg.png" },
   { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" },
   { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" },
   { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" }
@@ -111,7 +111,7 @@ document.getElementById("award-grid").innerHTML = awards
   .map((a) => `
     <article class="poster"${a.image ? ` data-full="${a.image}" data-title="${a.title}"` : ""}>
       <div class="poster-img">
-        ${a.image ? `<img src="${a.image}" alt="${a.title}">` : "<span>Dokumentasi menyusul</span>"}
+        ${a.image ? `<img src="${a.image}" alt="${a.title}">` : "<span>Belum Upload</span>"}
       </div>
       <div class="poster-info">
         <h3>${a.title}</h3>
