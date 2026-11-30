@@ -18,7 +18,7 @@ const focus = [
 ];
 
 const awards = [
-  { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" },
+  { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "https://files.catbox.moe/4k7dfg.png" },
   { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" },
   { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" },
   { title: "Nama penghargaan", info: "Tahun · Penyelenggara", image: "" }
