@@ -16,6 +16,8 @@
     <span class="loader-line"></span>
   </div>
 
+  <div class="progress" id="progress"></div>
+
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#beranda" class="brand">PORTOFOLIO</a>
@@ -45,13 +47,15 @@
             <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
           </div>
         </div>
-        <figure class="photo-card hero-anim" style="--d: 0.3s">
-          <img src="https://files.catbox.moe/z01h3w.png" alt="Ardiansyah S.Pd">
-          <figcaption>
-            <span class="cap-name">Ardiansyah S.Pd</span>
-            <span class="cap-role">Pengembangan Pendidikan Keagamaan dan Umum</span>
-          </figcaption>
-        </figure>
+        <div class="hero-anim" style="--d: 0.3s">
+          <div class="photo-card" id="photo-card">
+            <img src="https://files.catbox.moe/z01h3w.png" alt="Ardiansyah S.Pd">
+            <div class="photo-caption">
+              <span class="cap-name">Ardiansyah S.Pd</span>
+              <span class="cap-role">Pengembangan Pendidikan Keagamaan dan Umum</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -61,13 +65,20 @@
           <p class="eyebrow">Tentang</p>
           <h2>Sekilas tentang saya</h2>
         </div>
-        <div class="about-grid reveal">
-          <p class="text">Saya fokus pada pengembangan pendidikan keagamaan dan umum. Pekerjaan saya meliputi penyusunan pembelajaran yang terarah dan relevan, sampai evaluasi hasil belajar.</p>
-          <dl class="info">
-            <div><dt>Nama</dt><dd>Ardiansyah S.Pd</dd></div>
-            <div><dt>Gelar</dt><dd>Sarjana Pendidikan</dd></div>
-            <div><dt>Bidang</dt><dd>Pengembangan Pendidikan Keagamaan dan Umum</dd></div>
-          </dl>
+        <p class="about-text reveal">Saya fokus pada pengembangan pendidikan keagamaan dan umum. Pekerjaan saya meliputi penyusunan pembelajaran yang terarah dan relevan, sampai evaluasi hasil belajar.</p>
+        <div class="info-grid" data-stagger>
+          <div class="info-card">
+            <span>Nama</span>
+            <strong>Ardiansyah S.Pd</strong>
+          </div>
+          <div class="info-card">
+            <span>Gelar</span>
+            <strong>Sarjana Pendidikan</strong>
+          </div>
+          <div class="info-card">
+            <span>Bidang</span>
+            <strong>Pengembangan Pendidikan Keagamaan dan Umum</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -78,7 +89,7 @@
           <p class="eyebrow">Keahlian</p>
           <h2>Kemampuan utama</h2>
         </div>
-        <ul class="skills reveal" id="skill-list"></ul>
+        <ul class="skills" id="skill-list" data-stagger></ul>
       </div>
     </section>
 
@@ -89,7 +100,7 @@
           <h2>Dokumentasi penghargaan</h2>
           <p class="lead">Dokumentasi akan ditambahkan menyusul.</p>
         </div>
-        <div class="award-grid reveal" id="award-grid"></div>
+        <div class="award-grid" id="award-grid" data-stagger></div>
       </div>
     </section>
 
@@ -101,7 +112,7 @@
             <h2>Mari terhubung</h2>
             <p class="lead">Untuk respons lebih cepat, hubungi lewat WhatsApp. Untuk hal yang lebih detail, silakan kirim email.</p>
           </div>
-          <div class="contact-list">
+          <div class="contact-list" data-stagger>
             <a class="contact-row" href="https://wa.me/6283178940557" target="_blank" rel="noopener">
               <span class="contact-name">WhatsApp</span>
               <span class="contact-value">+62 831-7894-0557</span>
